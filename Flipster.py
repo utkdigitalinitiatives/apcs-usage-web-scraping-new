@@ -19,12 +19,89 @@ def Flipster(startMonth, startYear, endMonth, endYear):
     elif yearString.fullmatch(str(endYear)) == None:
         raise SyntaxError('Ending year must be in YYYY format.')
 
+    if startYear < 2023:
+        raise ValueError('Usage is only stored from 2023 onwards.')
+
     months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
     
     if any(startMonth in x  for x in months) == False:
         raise SyntaxError('Full month names are required for this function.')
     elif any(endMonth in x  for x in months) == False:
         raise SyntaxError('Full month names are required for this function.')
+
+
+    match startMonth:
+        case 'January':
+            startMonthString = '1'
+        case 'February':
+            startMonthString = '2'
+        case 'March':
+            startMonthString = '3'
+        case 'April':
+            startMonthString = '4'
+        case 'May':
+            startMonthString = '5'
+        case 'June':
+            startMonthString = '6'
+        case 'July':
+            startMonthString = '7'
+        case 'August':
+            startMonthString = '8'
+        case 'September':
+            startMonthString = '9'
+        case 'October':
+            startMonthString = '10'
+        case 'November':
+            startMonthString = '11'
+        case 'December':
+            startMonthString = '12'
+
+
+    match endMonth:
+        case 'January':
+            endMonthString = '1'
+        case 'February':
+            endMonthString = '2'
+        case 'March':
+            endMonthString = '3'
+        case 'April':
+            endMonthString = '4'
+        case 'May':
+            endMonthString = '5'
+        case 'June':
+            endMonthString = '6'
+        case 'July':
+            endMonthString = '7'
+        case 'August':
+            endMonthString = '8'
+        case 'September':
+            endMonthString = '9'
+        case 'October':
+            endMonthString = '10'
+        case 'November':
+            endMonthString = '11'
+        case 'December':
+            endMonthString = '12'
+
+    match startYear:
+        case 2023:
+            startYearString = '1'
+        case 2024:
+            startYearString = '2'
+        case 2025:
+            startYearString = '3'
+        case 2026:
+            startYearString = '4'
+
+    match endYear:
+        case 2023:
+            endYearString = '1'
+        case 2024:
+            endYearString = '2'
+        case 2025:
+            endYearString = '3'
+        case 2026:
+            endYearString = '4'
     
     
     # Input the URL for the main website here
@@ -51,14 +128,13 @@ def Flipster(startMonth, startYear, endMonth, endYear):
     except:
         raise ReferenceError('Login page not found. Double-check the URL and login information; if it is correct, then update the XPATH in the code.')   
 
-
     
-    # Go to the Reports and Statistics tab
+    # Go to the Reports & Statistics tab
     try:
         WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="custServiceHeader_toolbar_lnkReports"]'))) #To ensure the webpage loads before filling out the form
         driver.find_element(By.XPATH, '//*[@id="custServiceHeader_toolbar_lnkReports"]').click()
     except:
-        raise ReferenceError('Reports and Statistics tab not found. Double-check the login information; if correct, increase the code wait timer or update the XPATH.')
+        raise ReferenceError('Reports and Statistics tab not found. Double-check the login; if it is correct, then update the XPATH.')
 
 
     # Go to the Flipster Usage Reports
@@ -84,44 +160,74 @@ def Flipster(startMonth, startYear, endMonth, endYear):
     ## Choose Start Year
 
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="startYears"]'))) #To ensure the webpage loads before filling out the form
-        select = Select(driver.find_element(By.XPATH, '//*[@id="startYears"]'))
-        select.select_by_visible_text(str(startYear))
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[2]/div/button'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[2]/div/button').click()
     except:
         raise ReferenceError('Start year dropdown not found. Update the XPATH.')
 
 
     
-    ## Choose Start Month
 
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="startMonths"]'))) #To ensure the webpage loads before filling out the form
-        select = Select(driver.find_element(By.XPATH, '//*[@id="startMonths"]'))
-        select.select_by_visible_text(startMonth)
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[2]/div/div/ul/li['+startYearString+']'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[2]/div/div/ul/li['+startYearString+']').click()
+    except:
+        raise ReferenceError('Year option not found. If the year is older than 2023, then the data is not available and the year needs to be updated. Otherwise, update the XPATH.')
+
+    
+    ## Choose Start Month
+    
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[1]/div/button'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[1]/div/button').click()
     except:
         raise ReferenceError('Start month dropdown not found. Update the XPATH.')
 
+
+    
+
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[1]/div/div/ul/li['+startMonthString+']'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[1]/div/div/ul/li['+startMonthString+']').click()
+    except:
+        raise ReferenceError('Month option not found. Update the XPATH.')
    
     
     ## Choose End Year
 
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="endYears"]'))) #To ensure the webpage loads before filling out the form
-        select = Select(driver.find_element(By.XPATH, '//*[@id="endYears"]'))
-        select.select_by_visible_text(str(endYear))
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[4]/div/button'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[4]/div/button').click()
     except:
         raise ReferenceError('End year dropdown not found. Update the XPATH.')
+
+
+    
+
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[4]/div/div/ul/li['+endYearString+']'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[4]/div/div/ul/li['+endYearString+']').click()
+    except:
+        raise ReferenceError('Year option not found. Update the XPATH.')
 
 
 
     ## Choose End Month
 
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="endMonths"]'))) #To ensure the webpage loads before filling out the form
-        select = Select(driver.find_element(By.XPATH, '//*[@id="endMonths"]'))
-        select.select_by_visible_text(endMonth)
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[3]/div/button'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[3]/div/button').click()
     except:
         raise ReferenceError('End month dropdown not found. Update the XPATH.')
+
+
+
+
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[3]/div/div/ul/li['+endMonthString+']'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[3]/div/div/ul/li['+endMonthString+']').click()
+    except:
+        raise ReferenceError('Month option not found. Update the XPATH.')
 
 
 
@@ -149,45 +255,78 @@ def Flipster(startMonth, startYear, endMonth, endYear):
     except:
         raise ReferenceError('Report Type dropdown not found. Update the XPATH.')
 
-
+    
     ## Choose Start Year
 
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="startYears"]'))) #To ensure the webpage loads before filling out the form
-        select = Select(driver.find_element(By.XPATH, '//*[@id="startYears"]'))
-        select.select_by_visible_text(str(startYear))
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[2]/div/button'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[2]/div/button').click()
     except:
         raise ReferenceError('Start year dropdown not found. Update the XPATH.')
-        
 
-    ## Choose Start Month
+
+    
 
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="startMonths"]'))) #To ensure the webpage loads before filling out the form
-        select = Select(driver.find_element(By.XPATH, '//*[@id="startMonths"]'))
-        select.select_by_visible_text(startMonth)
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[2]/div/div/ul/li['+startYearString+']'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[2]/div/div/ul/li['+startYearString+']').click()
+    except:
+        raise ReferenceError('Year option not found. If the year is older than 2023, then the data is not available and the year needs to be updated. Otherwise, update the XPATH.')
+
+    
+    ## Choose Start Month
+    
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[1]/div/button'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[1]/div/button').click()
     except:
         raise ReferenceError('Start month dropdown not found. Update the XPATH.')
 
 
+    
+
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[1]/div/div/ul/li['+startMonthString+']'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[1]/div/div/ul/li['+startMonthString+']').click()
+    except:
+        raise ReferenceError('Month option not found. Update the XPATH.')
+   
+    
     ## Choose End Year
 
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="endYears"]'))) #To ensure the webpage loads before filling out the form
-        select = Select(driver.find_element(By.XPATH, '//*[@id="endYears"]'))
-        select.select_by_visible_text(str(endYear))
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[4]/div/button'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[4]/div/button').click()
     except:
         raise ReferenceError('End year dropdown not found. Update the XPATH.')
+
+
+    
+
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[4]/div/div/ul/li['+endYearString+']'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[4]/div/div/ul/li['+endYearString+']').click()
+    except:
+        raise ReferenceError('Year option not found. Update the XPATH.')
+
 
 
     ## Choose End Month
 
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="endMonths"]'))) #To ensure the webpage loads before filling out the form
-        select = Select(driver.find_element(By.XPATH, '//*[@id="endMonths"]'))
-        select.select_by_visible_text(endMonth)
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[3]/div/button'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[3]/div/button').click()
     except:
         raise ReferenceError('End month dropdown not found. Update the XPATH.')
+
+
+    
+
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="monthRangeControl"]/span[3]/div/div/ul/li['+endMonthString+']'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="monthRangeControl"]/span[3]/div/div/ul/li['+endMonthString+']').click()
+    except:
+        raise ReferenceError('Month option not found. Update the XPATH.')
 
 
 
@@ -199,8 +338,38 @@ def Flipster(startMonth, startYear, endMonth, endYear):
     except:
         raise ReferenceError('Create Report button not found. Update the XPATH.')
 
+    print('TR1 downloading...')
+    time.sleep(5)
 
-    keyword = input('TR1 report downloading. When it appears in Downloads, type anything to close the browser.')
+
+    
+    # Go to the Download Reports tab
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="app"]/div/div/div[2]/ul/li[2]/a'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="app"]/div/div/div[2]/ul/li[2]/a').click()
+    except:
+        raise ReferenceError('Download Reports tab not found. Update the XPATH.')
+
+
+    # Download the PR1
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="downloadgrid"]/div[2]/table[2]/tbody/tr[2]/td[6]/div/div/a[2]'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="downloadgrid"]/div[2]/table[2]/tbody/tr[2]/td[6]/div/div/a[2]').click()
+    except:
+        raise ReferenceError('PR1 Export to Excel button not found. Was the PR1 generated? If so, update the XPATH.')
+
+    time.sleep(1.5)
+
+    # Download the TR1
+    try:
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="downloadgrid"]/div[2]/table[2]/tbody/tr[1]/td[6]/div/div/a[2]'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="downloadgrid"]/div[2]/table[2]/tbody/tr[1]/td[6]/div/div/a[2]').click()
+    except:
+        raise ReferenceError('TR1 Export to Excel button not found. Was the TR1 generated? If so, update the XPATH.')
+
+
+
+    keyword = input('Once both reports appear in Downloads, type anything to close the browser.')
 
 
     driver.close()

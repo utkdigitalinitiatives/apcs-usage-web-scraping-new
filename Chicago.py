@@ -45,7 +45,7 @@ def Chicago():
         
         
         ##CHANGE THE NUMBER OF ROWS BELOW
-        num_rows = 8
+        num_rows = 14
         ##The number of rows should be the number of finished months in the date range you are scraping, plus 2 per year (one for the title at the top of the year, one for the Calendar YTD information at the bottom of the year).
             ##Note: 2010 only starts in September. The current month will not be in the data, but needs to be included in the count.
         

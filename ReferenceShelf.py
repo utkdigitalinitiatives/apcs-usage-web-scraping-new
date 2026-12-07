@@ -30,9 +30,6 @@ def ReferenceShelf(startMonth, startYear, endMonth, endYear):
     ## Will likely be Edge, but can change to Chrome or FireFox if necessary
     driver = webdriver.Edge()
     
-    username = getpass.getpass('Enter the Username Here:')
-    password = getpass.getpass('Enter the Password Here:')
-    
     # Log into the website
     driver.get(vendorURL)
     
@@ -50,7 +47,7 @@ def ReferenceShelf(startMonth, startYear, endMonth, endYear):
     print('Log into the website using the login information in KeePass.')
     print('')
     print('The code will continue shortly.')
-    time.sleep(20) #Allowing time to log in
+    time.sleep(15) #Allowing time to log in
     
     
     # Go to the Usage Reports

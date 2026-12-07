@@ -18,8 +18,8 @@ def SBRNet():
     # Set the Current OS for surfing the web
     ## Will likely be Edge, but can change to Chrome or FireFox if necessary
     driver = webdriver.Edge()
-    
-    password = getpass.getpass('Enter the Password Here:')
+
+    password = getpass.getpass('Enter the Admin Password Here:')
     
     # Log into the website
     driver.get(vendorURL)

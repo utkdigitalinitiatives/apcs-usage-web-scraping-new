@@ -150,7 +150,7 @@ def Elsevier(startMonth, startYear, endMonth, endYear):
     keyword = input('All reports can be run from this page, and will appear for download at the bottom of the page. When you are finished, type anything here to close the window.')
 
     
-    
+    driver.close()
     
 
 def Elsevier_Info():

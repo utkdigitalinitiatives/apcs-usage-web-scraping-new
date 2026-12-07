@@ -44,7 +44,9 @@ def MEMSO(reportYear):
     
     
     
-    webpagePaths = ['//*[@id="plain"]/ul[2]/li[2]/a', '//*[@id="plain"]/ul[2]/li[3]/a', '//*[@id="plain"]/ul[2]/li[4]/a', '//*[@id="plain"]/ul[2]/li[5]/a']
+    webpagePaths = [#'//*[@id="plain"]/ul[2]/li[2]/a', '//*[@id="plain"]/ul[2]/li[3]/a', 
+        '//*[@id="plain"]/ul[2]/li[4]/a'#, '//*[@id="plain"]/ul[2]/li[5]/a'
+    ]
     
     for path in webpagePaths:
         try:
@@ -68,11 +70,11 @@ def MEMSO(reportYear):
             driver.find_element(By.XPATH, '//*[@id="yearSelectorForm"]/button').click()
     
             print('Report Downloaded. Please wait...')
-            time.sleep(3)
+            time.sleep(1.5)
         except:
             raise ReferenceError('A report has failed to download. Double-check the XPATHs for both the webpages and their individual parts.')
         
-    keyword = input('All reports have downloaded. Type anything here to close the browser.')
+    keyword = input('Page log report downloaded. If you need any other report, download it manually from this page. When you are done, type anything here to close the browser.')
 
 
     driver.close()
@@ -82,4 +84,4 @@ def MEMSO_Info():
     print('Input keys needed:')
     print('Year - YYYY format. The report will download all data for this year.')
     print('')
-    print('This code will download multiple reports into separate CSVs. The exit input will only appear once all reports have been downloaded.')
+    print('This code will download only the page log report. If other reports are needed, their XPATHs are in the underlying code and can be added to each run. The exit input will only appear once all reports have been downloaded.')

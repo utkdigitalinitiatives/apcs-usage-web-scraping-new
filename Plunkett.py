@@ -38,8 +38,7 @@ def Plunkett(startDate, endDate):
     
     
     # Log in using the password
-    
-    password = getpass.getpass('Enter the Password Here:')
+    password = getpass.getpass('Enter the Password Here:')
 
     try:
         WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="txtPassword"]'))) #To ensure the webpage loads before trying
@@ -47,9 +46,6 @@ def Plunkett(startDate, endDate):
         driver.find_element(By.XPATH, '//*[@id="imgbtn1"]').click()
     except:
         raise ReferenceError('Login page not found. Update the XPATH.')
-
-    print('Allowing the webpage to properly login...')
-    time.sleep(10)
     
     # There are two websites that have data on them:
     
@@ -82,40 +78,7 @@ def Plunkett(startDate, endDate):
         driver.find_element(By.XPATH, '//*[@id="btnexportByMonth"]').click()
     except: 
         raise ReferenceError('Export button not found. Update the XPATH.')
-        
-    time.sleep(2) #Wait before heading to next page
-    
-    
-    
-    ## Online Usage: 
-    url3 = 'https://www.plunkettresearchonline.com/AcctAdmin/StatsEbooks.aspx?'
-    driver.get(url3)
-    
-    
-    # Put in Date Range:
-    
-    ## Start Date
-    try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="txtDateFrom"]'))) #To ensure the webpage loads before trying
-        driver.find_element(By.XPATH, '//*[@id="txtDateFrom"]').clear()
-        driver.find_element(By.XPATH, '//*[@id="txtDateFrom"]').send_keys(startDate) # MM-DD-YYYY format
-    except:
-        raise ReferenceError('Start date box not found. Double-check the eBooks URL; if it is correct, then update the XPATH.')
-    
-    
-    ## End Date
-    try:
-        driver.find_element(By.XPATH, '//*[@id="txtDateTo"]').clear()
-        driver.find_element(By.XPATH, '//*[@id="txtDateTo"]').send_keys(endDate) # MM-DD-YYYY format
-    except:
-        raise ReferenceError('End date box not found. Update the XPATH.')
-    
-    
-    # Export Data:
-    try:
-        driver.find_element(By.XPATH, '//*[@id="btnexport"]').click()
-    except:
-        raise ReferenceError('Export button not found. Update the XPATH.')
+
 
     keyword = input('When the report appears in Downloads, type anything here to close the browser.')
 

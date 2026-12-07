@@ -45,8 +45,8 @@ def IPA(startMonth, startYear, endMonth, endYear):
         driver.find_element(By.XPATH, '//*[@id="username"]').send_keys(username)
         driver.find_element(By.XPATH, '//*[@id="password"]').send_keys(password)
         print('Fill out the CAPTCHA to prove this is not a robot. Yes, this does work.')
-        print('The code will continue in 15 seconds. Do not press the login button; this will cause the code to break.')
-        time.sleep(15)
+        print('The code will continue shortly. Do not press the login button; this will cause the code to break.')
+        time.sleep(10)
         driver.find_element(By.XPATH, '//*[@id="customer_login"]/div[1]/form/p[6]/button').click()
     except:
         raise ReferenceError('Login webpage not found. Double-check the URL; if it is correct, then update the XPATH in the code.')
@@ -54,8 +54,8 @@ def IPA(startMonth, startYear, endMonth, endYear):
     
     # Click on User Statistics
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="sidebar"]/section/nav/ul/li[3]/a'))) #To ensure the webpage loads before trying
-        driver.find_element(By.XPATH, '//*[@id="sidebar"]/section/nav/ul/li[3]/a').click()
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="sidebar"]/section/nav/ul/li[4]/a'))) #To ensure the webpage loads before trying
+        driver.find_element(By.XPATH, '//*[@id="sidebar"]/section/nav/ul/li[4]/a').click()
     except:
         raise ReferenceError('User Statistics button not found. Double-check the login information; if it is correct, then update the XPATH in the code.')
     

@@ -29,7 +29,7 @@ def Mango():
         WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="email"]'))) #To ensure the webpage loads before trying
         driver.find_element(By.XPATH, '//*[@id="email"]').send_keys(username)
         driver.find_element(By.XPATH, '//*[@id="password"]').send_keys(password)
-        driver.find_element(By.XPATH, '//*[@id="login_page"]/div/div[1]/div[1]/form/div[1]/div[3]/input').click()
+        driver.find_element(By.XPATH, '//*[@id="login_page"]/div/div[1]/div[1]/form/div[2]/div[3]/input').click()
     except:
         raise ReferenceError('Login webpage not found. Double-check the URL; if it is correct, then update the XPATH in the code.')
     
