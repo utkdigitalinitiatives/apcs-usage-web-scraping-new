@@ -24,14 +24,10 @@ def Micromedex():
     driver.get(vendorURL)
     
     # Input the username and password, then log in
-
-    print('If a pop-up appears in the bottom of the screen, close it. The code will continue in a few seconds.')
-    time.sleep(10)
-
     try:
-        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="onenav-scroll-container"]/div/div/div[2]/div/div/div/div/div/div/div/input'))) #To ensure the webpage loads before filling out the form
-        driver.find_element(By.XPATH, '//*[@id="onenav-scroll-container"]/div/div/div[2]/div/div/div/div/div/div/div/input').send_keys(password)
-        driver.find_element(By.XPATH, '//*[@id="onenav-scroll-container"]/div/div/div[2]/div/div/button').click()
+        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="app-root"]/div/div/div[2]/div/div/div/div/div/div/div/input'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="app-root"]/div/div/div[2]/div/div/div/div/div/div/div/input').send_keys(password)
+        driver.find_element(By.XPATH, '//*[@id="app-root"]/div/div/div[2]/div/div/button').click()
     except:
         raise ReferenceError('Login page not found. Double-check the URL and login information; if it is correct, then update the XPATH in the code.')        
 

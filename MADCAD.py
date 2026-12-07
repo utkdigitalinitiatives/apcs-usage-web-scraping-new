@@ -26,9 +26,9 @@ def MADCAD():
     # Input the username and password, then log in
 
     try:
-        driver.find_element(By.XPATH, '/html/body/div[6]/div[1]/div[25]/div/div[1]/div[2]/form/div[2]/input').send_keys(username)
-        driver.find_element(By.XPATH, '/html/body/div[6]/div[1]/div[25]/div/div[1]/div[2]/form/div[4]/input').send_keys(password)
-        driver.find_element(By.XPATH, '/html/body/div[6]/div[1]/div[25]/div/div[1]/div[2]/form/div[6]/input').click()
+        driver.find_element(By.XPATH, '/html/body/div[6]/div[1]/main/div/div[1]/div[2]/form/div[2]/input').send_keys(username)
+        driver.find_element(By.XPATH, '/html/body/div[6]/div[1]/main/div/div[1]/div[2]/form/div[4]/input').send_keys(password)
+        driver.find_element(By.XPATH, '/html/body/div[6]/div[1]/main/div/div[1]/div[2]/form/div[6]/input').click()
     except:
         raise ReferenceError('Login page not found. Double-check the URL and login information; if it is correct, then update the XPATH in the code.')
 
@@ -42,8 +42,8 @@ def MADCAD():
 
     # Input the Administrator Login information
 
-    accountNumber = '122516'
-    accountPIN = '87970'
+    accountNumber = getpass.getpass('Enter the Account Number Here:')
+    accountPIN = getpass.getpass('Enter the Account PIN Here:')
 
     try:
         driver.find_element(By.XPATH, '//*[@id="account_number"]').send_keys(accountNumber)

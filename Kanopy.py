@@ -95,20 +95,20 @@ def Kanopy(startDate, endDate):
     # Input the username and password, then log in
 
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="main-content"]/div[3]/form/div[1]/input'))) #To ensure the webpage loads before trying
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="email_1"]'))) #To ensure the webpage loads before trying
         print('Close the privacy pop-up that appears on the screen.')
         time.sleep(5)
-        driver.find_element(By.XPATH, '//*[@id="main-content"]/div[3]/form/div[1]/input').send_keys(username)
-        driver.find_element(By.XPATH, '//*[@id="main-content"]/div[3]/form/div[2]/input').send_keys(password)
-        driver.find_element(By.XPATH, '//*[@id="main-content"]/div[3]/form/button').click()
+        driver.find_element(By.XPATH, '//*[@id="email_1"]').send_keys(username)
+        driver.find_element(By.XPATH, '//*[@id="password_1"]').send_keys(password)
+        driver.find_element(By.XPATH, '//*[@id="main-content"]/div/div[2]/div/form/div[1]/button').click()
     except:
         raise ReferenceError('Login webpage not found. Double-check the URL; if it is correct, then update the XPATH in the code.')
     
     
     # Go to Analytics
     try:
-        WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.XPATH, '/html/body/div[3]/main/div[1]/ul/li[2]'))) #To ensure the webpage loads before trying
-        driver.find_element(By.XPATH, '/html/body/div[3]/main/div[1]/ul/li[2]').click()
+        WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.XPATH, '/html/body/div[3]/main/div[2]/ul/li[2]/a'))) #To ensure the webpage loads before trying
+        driver.find_element(By.XPATH, '/html/body/div[3]/main/div[2]/ul/li[2]/a').click()
     except:
         raise ReferenceError('Analytics link not found. Double-check the login information and update if necessary. If correct, update the XPATH in the code.')
     

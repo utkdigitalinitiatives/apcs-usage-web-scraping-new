@@ -25,6 +25,9 @@ def IGI(startDate, endDate):
     # Log into the website
     driver.get(vendorURL)
 
+    print('Close the cookies pop-up, if one appeared. Otherwise, wait for the code to continue.')
+    time.sleep(6)
+
     try:
         WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="ctl00_ctl00_cphMain_cphSection_ucGenericLogin_txtUsername"]'))) #To ensure the webpage loads before trying
         driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_cphMain_cphSection_ucGenericLogin_txtUsername"]').send_keys(username)
@@ -34,7 +37,13 @@ def IGI(startDate, endDate):
         raise ReferenceError('Login webpage not found. Double-check the URL; if it is correct, then update the XPATH in the code.')
 
 
-    WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="ctl00_ctl00_cphMain_cphSection_ucCounter_ddlInstitutionEntities"]'))) #To ensure the webpage loads before trying
+    # Choose the COUNTER 5.1 Reports    
+    try:
+        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="ctl00_ctl00_cphMain_cphSection_ucCounter_rblRelease_0"]'))) #To ensure the webpage loads before trying
+        driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_cphMain_cphSection_ucCounter_rblRelease_0"]').click()
+    except:
+        raise ReferenceError('Release 5.1 button not found. Double-check the login information; if correct, increase the code wait timer or update the XPATH.')
+
 
     
     # Download Report - Platform Master Report (PR)
@@ -135,7 +144,7 @@ def IGI(startDate, endDate):
     try:
         WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="ctl00_ctl00_cphMain_cphSection_ucCounter_ddlReports"]'))) #To ensure the webpage loads before trying
         select = Select(driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_cphMain_cphSection_ucCounter_ddlReports"]'))
-        select.select_by_visible_text('Title Master Report')
+        select.select_by_visible_text('Title Report')
     except:
         raise ReferenceError('Report Type dropdown not found. Update the XPATH.')  
 
@@ -329,6 +338,8 @@ def IGI_Info():
     print('Keys needed:')
     print('Start Date - The format needs to be full month, space, DD, comma, space, YYYY. Include the 0 on the date if using a single digit day. Example: October 31, 2024 or June 04, 2021')
     print('End Date - Same format as the start date.')
+    print('')
+    print('A cookies pop-up may appear at the start of the code; if so, this will need to be closed manually.')
     print('')
     print('This will automatically download the following reports: PR, PR_P1, TR, TR_B3, TR_J3, IR_M1.')
 

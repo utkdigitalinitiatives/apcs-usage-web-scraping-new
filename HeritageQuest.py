@@ -117,7 +117,7 @@ def HeritageQuest(startDate, numMonths):
 
 def HeritageQuest_Info():
     print('Input keys needed:')
-    print('Start date - First three days of the month, space, YYYY format')
+    print('Start date - First three letters of the month, space, YYYY format')
     print('Months since start date - A number between 1 and 12. The current month can be included in the range.')
     print('')
     print('When the page appears, the pop-up must be closed manually. The report will then download automatically.')

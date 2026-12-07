@@ -70,51 +70,13 @@ def Libby(startDate, endDate):
         raise ReferenceError('Checkouts tab not found. Update the XPATH.')
     
 
-    ## Set the Parameters for the report - Checkouts by Month
-    #try:
-    #    WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="ext-comp-1009-inputEl"]'))) #To ensure the webpage loads before trying
-    #    driver.find_element(By.XPATH, '//*[@id="ext-comp-1009-inputEl"]').click()
-    #except:
-    #    raise ReferenceError('Checkouts by box not found. Update the XPATH.')
-    #try:
-    #    WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="ext-153"]'))) #To ensure the webpage loads before trying
-    #    driver.find_element(By.XPATH, '//*[@id="ext-153"]').click()
-    #except:
-    #    raise ReferenceError('Month option not found. If the dropdown list did not appear, then change the first XPATH in this section of code. If the dropdown list did appear, change the second.')
-
-
-    ## Set the Parameters for the report - Branch
-    #try:
-    #    WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="ext-comp-1011-itemList"]'))) #To ensure the webpage loads before trying
-    #    driver.find_element(By.XPATH, '//*[@id="ext-comp-1011-itemList"]').click()
-    #except:
-    #    raise ReferenceError('Branch box not found. Update the XPATH.')
-    #try:
-    #    WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="ext-156"]'))) #To ensure the webpage loads before trying
-    #    driver.find_element(By.XPATH, '//*[@id="ext-156"]').click()
-    #except:
-    #    raise ReferenceError('UT Knoxville option not found. If the dropdown list did not appear, then change the first XPATH in this section of code. If the dropdown list did appear, change the second.')
-
-
-    ## Set the Parameters for the report - Change Days to Months
-    #try:
-    #    WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="combo-1025-inputEl"]'))) #To ensure the webpage loads before trying
-    #    driver.find_element(By.XPATH, '//*[@id="combo-1025-inputEl"]').click()
-    #except:
-    #    raise ReferenceError('Date type box not found. Update the XPATH.')
-    #try:
-    #    WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="ext-167"]'))) #To ensure the webpage loads before trying
-    #    driver.find_element(By.XPATH, '//*[@id="ext-167"]').click()
-    #except:
-    #    raise ReferenceError('Months option not found. If the dropdown list did not appear, then change the first XPATH in this section of code. If the dropdown list did appear, change the second.')
-
 
     ## Set the Parameters for the report - Start Date
     try:
-        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="datefield-1027-inputEl"]'))) #To ensure the webpage loads before trying
-        driver.find_element(By.XPATH, '//*[@id="datefield-1027-inputEl"]').click()
-        driver.find_element(By.XPATH, '//*[@id="datefield-1027-inputEl"]').clear()
-        driver.find_element(By.XPATH, '//*[@id="datefield-1027-inputEl"]').send_keys(startDate)
+        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="datefield-1028-inputEl"]'))) #To ensure the webpage loads before trying
+        driver.find_element(By.XPATH, '//*[@id="datefield-1028-inputEl"]').click()
+        driver.find_element(By.XPATH, '//*[@id="datefield-1028-inputEl"]').clear()
+        driver.find_element(By.XPATH, '//*[@id="datefield-1028-inputEl"]').send_keys(startDate)
     except:
         raise ReferenceError('Start date box not found. Update the XPATH.')
 
@@ -122,17 +84,17 @@ def Libby(startDate, endDate):
 
     ## Set the Parameters for the report - End Date
     try:
-        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="datefield-1028-inputEl"]'))) #To ensure the webpage loads before trying
-        driver.find_element(By.XPATH, '//*[@id="datefield-1028-inputEl"]').click()
-        driver.find_element(By.XPATH, '//*[@id="datefield-1028-inputEl"]').clear()
-        driver.find_element(By.XPATH, '//*[@id="datefield-1028-inputEl"]').send_keys(endDate)
+        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="datefield-1029-inputEl"]'))) #To ensure the webpage loads before trying
+        driver.find_element(By.XPATH, '//*[@id="datefield-1029-inputEl"]').click()
+        driver.find_element(By.XPATH, '//*[@id="datefield-1029-inputEl"]').clear()
+        driver.find_element(By.XPATH, '//*[@id="datefield-1029-inputEl"]').send_keys(endDate)
     except:
         raise ReferenceError('End date box not found. Update the XPATH.')
 
     ## Update the Report
     try:
-        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="button-1035-btnInnerEl"]'))) #To ensure the webpage loads before trying
-        driver.find_element(By.XPATH, '//*[@id="button-1035-btnInnerEl"]').click()
+        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="button-1036-btnInnerEl"]'))) #To ensure the webpage loads before trying
+        driver.find_element(By.XPATH, '//*[@id="button-1036-btnInnerEl"]').click()
     except:
         raise ReferenceError('Update button not found. Update the XPATH.')
 

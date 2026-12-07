@@ -61,8 +61,8 @@ def NaxosVideoLibrary(startMonth, startYear, endMonth, endYear):
         raise ReferenceError('Account link not found. Update the XPATH.')
 
     try:
-        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '/html/body/nav[1]/span[2]/ul/div/div/ul/li[3]/a'))) #To ensure the webpage loads before trying
-        driver.find_element(By.XPATH, '/html/body/nav[1]/span[2]/ul/div/div/ul/li[3]/a').click()
+        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '/html/body/header/nav[1]/span[2]/div/div/div/ul/li[3]/a'))) #To ensure the webpage loads before trying
+        driver.find_element(By.XPATH, '/html/body/header/nav[1]/span[2]/div/div/div/ul/li[3]/a').click()
     except:
         raise ReferenceError('Usage Statistics button not found. Update the XPATH.')
 
@@ -71,8 +71,8 @@ def NaxosVideoLibrary(startMonth, startYear, endMonth, endYear):
     
     ## Start Date - Month
     try:
-        WebDriverWait(driver, 3).until(EC.element_to_be_clickable((By.XPATH, '/html/body/div[2]/div[2]/form/select[1]')))
-        select = Select(driver.find_element(By.XPATH, '/html/body/div[2]/div[2]/form/select[1]'))
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, '//*[@id="content"]/div/div[2]/form/select[1]')))
+        select = Select(driver.find_element(By.XPATH, '//*[@id="content"]/div/div[2]/form/select[1]'))
         select.select_by_visible_text(startMonth.upper()) # Full month name
     except:
         raise ReferenceError('Start Month dropdown not found. Double-check the URLs leading to this page; if correct, update the XPATH.')
@@ -80,7 +80,7 @@ def NaxosVideoLibrary(startMonth, startYear, endMonth, endYear):
     
     ## Start Date - Year
     try:
-        select = Select(driver.find_element(By.XPATH, '/html/body/div[2]/div[2]/form/select[2]'))
+        select = Select(driver.find_element(By.XPATH, '//*[@id="content"]/div/div[2]/form/select[2]'))
         select.select_by_visible_text(str(startYear)) # YYYY format
     except:
         raise ReferenceError('Start Year dropdown not found. Update the XPATH.')
@@ -88,14 +88,14 @@ def NaxosVideoLibrary(startMonth, startYear, endMonth, endYear):
     
     ## End Date - Month
     try:
-        select = Select(driver.find_element(By.XPATH, '/html/body/div[2]/div[2]/form/select[3]'))
+        select = Select(driver.find_element(By.XPATH, '//*[@id="content"]/div/div[2]/form/select[3]'))
         select.select_by_visible_text(endMonth.upper()) # Full month name
     except:
         raise ReferenceError('End Month dropdown not found. Update the XPATH.')
     
     ## End Date - Year
     try:
-        select = Select(driver.find_element(By.XPATH, '/html/body/div[2]/div[2]/form/select[4]'))
+        select = Select(driver.find_element(By.XPATH, '//*[@id="content"]/div/div[2]/form/select[4]'))
         select.select_by_visible_text(str(endYear)) # YYYY format
     except:
         raise ReferenceError('End Year dropdown not found. Update the XPATH.')
@@ -103,7 +103,7 @@ def NaxosVideoLibrary(startMonth, startYear, endMonth, endYear):
 
     # Click Go
     try:
-        driver.find_element(By.XPATH, '/html/body/div[2]/div[2]/form/input[2]').click()
+        driver.find_element(By.XPATH, '//*[@id="content"]/div/div[2]/form/input[2]').click()
     except:
         raise ReferenceError('Go button not found. Update the XPATH.')
 
@@ -117,6 +117,9 @@ def NaxosVideoLibrary(startMonth, startYear, endMonth, endYear):
 
 
     keyword = input('When the report appears in Downloads, type anything here to close the browser.')
+
+
+    driver.close()
 
 
 def NaxosVideoLibrary_Info():

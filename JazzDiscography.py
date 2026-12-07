@@ -26,18 +26,6 @@ def JazzDiscography():
     driver.get(vendorURL)
 
 
-    print('Access the website using your UTK login, including any two-factor authentication. The code will start after logging in.')
-    time.sleep(25)
-
-#    try:
-#        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '/html/body/div[2]/div[2]/div/div/form/table/tbody/tr[1]/td[2]/input'))) #To ensure the webpage loads before trying
-#        driver.find_element(By.XPATH, '/html/body/div[2]/div[2]/div/div/form/table/tbody/tr[1]/td[2]/input').send_keys(username)
-#        driver.find_element(By.XPATH, '//*[@id="pwd"]').send_keys(password)
-#        driver.find_element(By.XPATH, '/html/body/div[2]/div[2]/div/div/form/table/tbody/tr[4]/td/input[1]').click()
-#    except:
-#        raise ReferenceError('Login webpage not found. If the code timed out before you were able to login, increase the timer. If the webpage never appeared, double-check the URL; if it is correct, then update the XPATH in the code.')
-
-
     # Go to My Preferences
     try:
         WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '//*[@id="bottomButtons"]/a[1]/div'))) #To ensure the webpage loads before trying
@@ -63,5 +51,5 @@ def JazzDiscography():
 def JazzDiscography_Info():
     print('No keys needed.')
     print('')
-    print('The website must be accessed via your UTK login, including any two-factor authentication.')
+    print('The website must be accessed on-campus. If off-campus using a VPN, this code will not work.')
     print('After the code finishes running, usage will need to be saved and recorded manually.')

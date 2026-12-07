@@ -46,7 +46,9 @@ def ReferenceUSA(startDate, endDate):
     except:
         raise ReferenceError('Login webpage not found. Double-check the URL; if it is correct, then update the XPATH in the code.')
     
-    
+
+    print('Click on the Continue to Site button on the security pop-up that appears. The code will continue shortly.')
+    time.sleep(10)
     
     
     # Go to the Admin Page
@@ -63,9 +65,6 @@ def ReferenceUSA(startDate, endDate):
         driver.find_element(By.XPATH, '//*[@id="dbSelector"]/div/div[1]/div/div/div[2]/div/ul/li[1]/a').click()
     except:
         raise ReferenceError('ICOLC Usage Report button not found. Update the XPATH.')
-
-    print('Select "Detailed" from the Report Type dropdown that appeared.')
-    time.sleep(5)
     
       
     ## Input Start Date
@@ -103,7 +102,7 @@ def ReferenceUSA(startDate, endDate):
     # Export to Excel
 
         
-    keyword = input('Click Expor to Excel to download the report. When the report appears in Downloads, type anything here to close the browser.')
+    keyword = input('Click Export to Excel to download the report. When the report appears in Downloads, type anything here to close the browser.')
 
 
     driver.close()
@@ -113,5 +112,5 @@ def ReferenceUSA_Info():
     print('Start date - MM/DD/YYYY format.')
     print('End date - MM/DD/YYYY format.')
     print('')
-    print('A pop-up box at the start must be closed manually.')
+    print('A pop-up box at the start must be closed manually, followed by another pop-up box being closed after logging in.')
     print('The report must be downloaded manually once the code finishes running.')

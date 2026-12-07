@@ -19,7 +19,7 @@ def WBEncyc(startMonth):
     driver = webdriver.Edge()
 
     username = getpass.getpass('Enter the Username Here:')
-    password = getpass.getpass('Enter the Password Here:')
+    password = getpass.getpass('Enter the Password Here:')
     
     
     # Log into the website

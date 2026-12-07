@@ -6,7 +6,6 @@ def Harrassowitz():
     from selenium.webdriver.common.by import By
     import pandas as pd
     import time
-    import getpass
     # Harrassowitz
     
     # Input the URL for the main website here
@@ -18,8 +17,6 @@ def Harrassowitz():
     ## Will likely be Edge, but can change to Chrome or FireFox if necessary
     driver = webdriver.Edge()
     
-    username = getpass.getpass('Enter the Username Here:')
-    password = getpass.getpass('Enter the Password Here:')
     
     # Log into the website
     driver.get(vendorURL)
@@ -35,16 +32,8 @@ def Harrassowitz():
     # Manually Login
     
     
-    print('Log into the website using these credentials:')
-    print('Email: eserials@utk.edu')
-    print('Password: admin205')
-    time.sleep(10)
-    
-    #WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="quotusModalLogin"]/div/div/div[2]/form/div[1]/input'))) #To ensure the webpage loads before trying
-    #driver.find_element(By.XPATH, '//*[@id="quotusModalLogin"]/div/div/div[2]/form/div[1]').send_keys(username)
-    #driver.find_element(By.XPATH, '//*[@id="quotusModalLogin"]/div/div/div[2]/form/div[2]').send_keys(password)
-    #driver.find_element(By.XPATH, '//*[@id="quotusModalLogin"]/div/div/div[2]/form/button').click()
-    
+    print('Log into the website using the KeePass credentials.')
+    time.sleep(15)
     
     # Go to the Admin tab
     try:

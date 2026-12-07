@@ -36,7 +36,9 @@ def Scientific():
         driver.find_element(By.XPATH, '/html/body/sc-root/main/ng-component/div/p-card/div/div/form/p-button[1]/button').click()
     except:
         raise ReferenceError('Login webpage not found. Double-check the URL; if it is correct, then update the XPATH in the code.')
-    
+
+    print('Web scraped logins may not be accepted by the website. If you see a pop-up that says "Suspicious activity reported", wait a few seconds and manually click the login button again. Otherwise, wait for the code to continue.')
+    time.sleep(15)
     
     # Go to the Library tab
     try:
@@ -108,6 +110,8 @@ def Scientific():
 
 def Scientific_Info():
     print('No input keys needed.')
+    print('')
+    print('Logins may not be accepted upon the first attempt, and clicking the login button might have to be done manually.')
     print('')
     print('The code auto-downloads the following reports: TR, TR_J3, TR_B3.')
     print('The TR_J1, TR_J2, TR_B1, TR_B2, and TR_J4 are also available. These can be downloaded manually, or the underlying code can automate gathering them.')

@@ -7,7 +7,6 @@ def WinterVerlag(usageYear):
     import pandas as pd
     import time
     import re
-    import getpass
     # Universitatverlag Winter GmbH
 
 
@@ -26,9 +25,6 @@ def WinterVerlag(usageYear):
     # Set the Current OS for surfing the web
     ## Will likely be Edge, but can change to Chrome or FireFox if necessary
     driver = webdriver.Edge()
-
-    username = getpass.getpass('Enter the Username Here:')
-    password = getpass.getpass('Enter the Password Here:')
     
     # Log into the website
     driver.get(vendorURL)
@@ -54,11 +50,7 @@ def WinterVerlag(usageYear):
 
     # Manually Input the Username and Password
     
-    print('Log into the website using the following information:')
-    print('Username:', username)
-    print('Password:', password)
-    print('')
-    print('Once logged in, the code will continue automatically.')
+    print('Log into the website using the information in KeePass. The code will continue shortly.')
     time.sleep(15) #Allowing time to log in
 
 

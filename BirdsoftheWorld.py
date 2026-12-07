@@ -62,3 +62,5 @@ def BirdsoftheWorld():
 
 def BirdsoftheWorld_Info():
     print('No keys needed.')
+    print('')
+    print('Make sure to NOT make the webpage full screen. The code only works when the page is at its default size.')

@@ -57,7 +57,7 @@ def Columbia():
 
     # Click the Export Report Button
     try:
-        WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, '/html/body/table[2]/tbody/tr[2]/td/div[2]/table[2]/tbody/tr[3]/td/table/tbody/tr/td[2]'))) #To ensure the webpage loads before trying
+        WebDriverWait(driver, 15).until(EC.presence_of_element_located((By.XPATH, '/html/body/table[2]/tbody/tr[2]/td/div[2]/table[2]/tbody/tr[3]/td/table/tbody/tr/td[2]'))) #To ensure the webpage loads before trying
         driver.find_element(By.XPATH, '/html/body/table[2]/tbody/tr[2]/td/div[2]/table[2]/tbody/tr[3]/td/table/tbody/tr/td[2]').click()
     except:
         raise ReferenceError('Export report button not found. Update the XPATH.')

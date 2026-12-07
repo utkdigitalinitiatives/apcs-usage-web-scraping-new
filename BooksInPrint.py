@@ -7,7 +7,6 @@ def BooksInPrint():
     import pandas as pd
     import time
     import re
-    import getpass
 
     # Books In Print
 
@@ -18,9 +17,6 @@ def BooksInPrint():
     # Set the Current OS for surfing the web
     ## Will likely be Edge, but can change to Chrome or FireFox if necessary
     driver = webdriver.Edge()
-    
-    username = getpass.getpass('Enter the Username Here:')
-    password = getpass.getpass('Enter the Password Here:')
     
     # Log into the website
     driver.get(vendorURL)

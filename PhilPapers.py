@@ -32,8 +32,8 @@ def PhilPapers():
 
     # Export usage to Excel
     try:
-        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="contentContainer"]/div[3]/a[1]'))) #To ensure the webpage loads before filling out the form
-        driver.find_element(By.XPATH, '//*[@id="contentContainer"]/div[3]/a[1]').click()
+        WebDriverWait(driver, 3).until(EC.presence_of_element_located((By.XPATH, '//*[@id="contentContainer"]/div[3]/div[2]/a[1]'))) #To ensure the webpage loads before filling out the form
+        driver.find_element(By.XPATH, '//*[@id="contentContainer"]/div[3]/div[2]/a[1]').click()
     except:
         raise ReferenceError('Export button not found. Update the XPATH in the code.')
 
